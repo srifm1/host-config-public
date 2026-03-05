@@ -1,0 +1,16 @@
+return {
+  "themercorp/themer.lua",
+  config = function()
+    require("themer").setup({
+      colorscheme = "jellybeans",
+      enable_installer = true,
+      remaps = {
+        highlights = {
+          globals = {
+            bg = "#151515"
+          }
+        }
+      }
+    })
+  end
+}

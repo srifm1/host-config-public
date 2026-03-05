@@ -1,0 +1,222 @@
+# Default config for sway
+#
+# Copy this to ~/.config/sway/config and edit it to your liking.
+#
+# Read `man 5 sway` for a complete reference.
+
+### Variables
+#
+# Logo key. Use Mod1 for Alt.
+set $mod Mod4
+# Home row direction keys, like vim
+set $left h
+set $down j
+set $up k
+set $right l
+# Your preferred terminal emulator
+# Terminal - config file handles font/colors now
+set $term alacritty
+# Your preferred application launcher
+# Note: pass the final command to swaymsg so that the resulting window can be opened
+# on the original workspace that the command was run on.
+# Recommends: rofi-wayland
+set $rofi_cmd rofi \
+        -terminal '$term'
+# Shows a combined list of the applications with desktop files and
+# executables from PATH.
+# TODO: add window with the next release of rofi-wayland
+set $menu $rofi_cmd -show combi -combi-modes drun#run -modes combi
+
+### Output configuration
+#
+# Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
+# Requires: desktop-backgrounds-compat, swaybg
+# output * bg ~/wallpapers/stars1.jpg fill
+output DP-1 resolution 1920x1080
+output __hidden__ resolution 1920x1080
+
+#
+# Example configuration:
+#
+#   output HDMI-A-1 resolution 1920x1080 position 1920,0
+#
+# You can get the names of your outputs by running: swaymsg -t get_outputs
+
+# Window Bar Configuration
+
+# Title config - Neon Assault theme (pure black, high contrast neon)
+font pango:JetBrainsMono NL Nerd Font 10
+default_border normal 2
+default_floating_border normal 2
+
+#                       border  bg      text    indicator child_border
+client.focused          #00ffff #000000 #ffffff #00ffff   #00ffff
+client.focused_inactive #666666 #000000 #888888 #666666   #666666
+client.unfocused        #333333 #000000 #666666 #333333   #333333
+client.urgent           #ff0055 #000000 #ffffff #ff0055   #ff0055
+### Idle configuration
+#
+# Example configuration:
+#
+set $lock swaylock -c 550000
+exec swayidle -w \
+    timeout 7200 $lock \
+    timeout 7000 'swaymsg "output * dpms off"' \
+    resume 'swaymsg "output * dpms on"' 
+
+#
+# This will lock your screen after 300 seconds of inactivity, then turn off
+# your displays after another 300 seconds, and turn your screens back on when
+# resumed. It will also lock your screen before your computer goes to sleep.
+
+### Input configuration
+#
+# Example configuration:
+#
+#   input "2:14:SynPS/2_Synaptics_TouchPad" {
+#       dwt enabled
+#       tap enabled
+#       natural_scroll enabled
+#       middle_emulation enabled
+#   }
+#
+# You can get the names of your inputs by running: swaymsg -t get_inputs
+# Read `man 5 sway-input` for more information about this section.
+
+### Key bindings
+#
+# Basics:
+#
+    # Start a terminal
+
+    # Kill focused window
+
+    # Start your launcher
+
+    # Drag floating windows by holding down $mod and left mouse button.
+    # Resize them with right mouse button + $mod.
+    # Despite the name, also works for non-floating windows.
+    # Change normal to inverse to use left mouse button for resizing and right
+    # mouse button for dragging.
+    floating_modifier $mod normal
+
+
+
+    # Reload the configuration file
+    
+
+# Force all windows to be tiled
+for_window [class=".*"] floating disable
+
+
+ 
+# Container focus (no tabs)
+bindsym $mod+h exec sway-overfocus split-lt float-lt output-ls
+bindsym $mod+j exec sway-overfocus split-dt float-dt output-ds
+bindsym $mod+k exec sway-overfocus split-ut float-ut output-us
+bindsym $mod+l exec sway-overfocus split-rt float-rt output-rs
+
+# Tab focus within container
+bindsym $mod+Ctrl+Alt+h exec sway-overfocus group-lw
+bindsym $mod+Ctrl+Alt+j exec sway-overfocus group-dw
+bindsym $mod+Ctrl+Alt+k exec sway-overfocus group-uw
+bindsym $mod+Ctrl+Alt+l exec sway-overfocus group-rw
+
+# Move window intra-workspace (between tabs/containers)
+bindsym $mod+Ctrl+Shift+h move left
+bindsym $mod+Ctrl+Shift+j move down
+bindsym $mod+Ctrl+Shift+k move up
+bindsym $mod+Ctrl+Shift+l move right
+
+# mdsway grid navigation (with origin tracking)
+bindsym $mod+Ctrl+h exec ~/.config/sway/scripts/navigate-and-save-origin.sh mdsway switch-wrap left
+bindsym $mod+Ctrl+j exec ~/.config/sway/scripts/navigate-and-save-origin.sh mdsway switch-wrap down
+bindsym $mod+Ctrl+k exec ~/.config/sway/scripts/navigate-and-save-origin.sh mdsway switch-wrap up
+bindsym $mod+Ctrl+l exec ~/.config/sway/scripts/navigate-and-save-origin.sh mdsway switch-wrap right
+
+# mdsway switch-create
+bindsym $mod+Shift+h exec ~/.config/sway/scripts/navigate-and-save-origin.sh mdsway switch-create left
+bindsym $mod+Shift+j exec ~/.config/sway/scripts/navigate-and-save-origin.sh mdsway switch-create down
+bindsym $mod+Shift+k exec ~/.config/sway/scripts/navigate-and-save-origin.sh mdsway switch-create up
+bindsym $mod+Shift+l exec ~/.config/sway/scripts/navigate-and-save-origin.sh mdsway switch-create right
+
+# mdsway move-window (inter-workspace)
+bindsym $mod+Alt+h exec mdsway move-window left
+bindsym $mod+Alt+j exec mdsway move-window down
+bindsym $mod+Alt+k exec mdsway move-window up
+bindsym $mod+Alt+l exec mdsway move-window right
+
+# Switch to workspace (wrapped to save origin for breadcrumb)
+bindsym $mod+1 exec ~/.config/sway/scripts/navigate-and-save-origin.sh /run/current-system/sw/bin/swaymsg workspace number 1
+bindsym $mod+2 exec ~/.config/sway/scripts/navigate-and-save-origin.sh /run/current-system/sw/bin/swaymsg workspace number 2
+bindsym $mod+3 exec ~/.config/sway/scripts/navigate-and-save-origin.sh /run/current-system/sw/bin/swaymsg workspace number 3
+bindsym $mod+4 exec ~/.config/sway/scripts/navigate-and-save-origin.sh /run/current-system/sw/bin/swaymsg workspace number 4
+bindsym $mod+5 exec ~/.config/sway/scripts/navigate-and-save-origin.sh /run/current-system/sw/bin/swaymsg workspace number 5
+bindsym $mod+6 exec ~/.config/sway/scripts/navigate-and-save-origin.sh /run/current-system/sw/bin/swaymsg workspace number 6
+bindsym $mod+7 exec ~/.config/sway/scripts/navigate-and-save-origin.sh /run/current-system/sw/bin/swaymsg workspace number 7
+bindsym $mod+8 exec ~/.config/sway/scripts/navigate-and-save-origin.sh /run/current-system/sw/bin/swaymsg workspace number 8
+bindsym $mod+9 exec ~/.config/sway/scripts/navigate-and-save-origin.sh /run/current-system/sw/bin/swaymsg workspace number 9
+bindsym $mod+0 exec ~/.config/sway/scripts/navigate-and-save-origin.sh /run/current-system/sw/bin/swaymsg workspace number 10
+# Move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+
+# Fullscreen moved to mod+Home
+bindsym $mod+Home fullscreen toggle
+
+# Ctrl+Alt (Two thumb keys)
+bindsym Alt+Ctrl+c reload
+bindsym Ctrl+Alt+t exec $term
+bindsym Ctrl+Alt+q kill
+bindsym Ctrl+Alt+f exec $menu
+# Find window
+bindsym Ctrl+Alt+r exec rofi -show window
+# Grid workspace picker (wofi)
+bindsym Ctrl+Alt+y exec ~/.config/sway/scripts/navigate-and-save-origin.sh mdsway grid-select
+# Rename current column tag via wofi
+bindsym Ctrl+Alt+p exec mdsway tag "$(wofi --dmenu --prompt 'Column tag:')"
+
+# Notification center and focus
+bindsym $mod+a exec ~/.config/sway/scripts/focus-notification.sh
+# Return to origin workspace (breadcrumb)
+bindsym $mod+s exec ~/.config/sway/scripts/return-to-origin.sh
+
+# Screenshot (save + clipboard + notify)
+bindsym $mod+g exec bash -c 'FILE=$(grimshot --cursor save area) && wl-copy < "$FILE" && notify-send "Screenshot" "Saved: $FILE"'
+bindsym $mod+r exec bash -c 'FILE=$(grimshot --cursor save active) && wl-copy < "$FILE" && notify-send "Screenshot" "Saved: $FILE"'
+
+
+# If multiple directories contain the files with the same name, the later
+# directory takes precedence; `$XDG_CONFIG_HOME/sway/config.d/20-swayidle.conf`
+# will always be loaded instead of `/usr/share/sway/config.d/20-swayidle.conf`
+# or `/etc/sway/config.d/20-swayidle.conf`
+#
+# This mechanism permits overriding our default configuration per-system
+# (/etc) or per-user ($XDG_CONFIG_HOME) basis. Just create the file you
+# want to modify/override in the higher-level directory.
+#
+# For example, to disable the default bar from Fedora configs, you'll need to
+#     $ echo -n > "$HOME/.config/sway/config.d/90-bar.conf"
+#
+# Note the quoting, the $() and the arguments quoting. All the parts are equally
+# important to make the magic work. And if you want to learn the secret behind
+# the trick, it's all in the `wordexp(3)`.
+#
+# Start mdsway daemon (grid workspace manager)
+exec mdsway-daemon
+
+# Start waybar
+exec waybar
+
+# Include additional configs (simplified for NixOS)
+include /etc/sway/config.d/*
+

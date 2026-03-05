@@ -1,0 +1,81 @@
+return {
+    'nvimdev/lspsaga.nvim',
+    config = function()
+        local saga = require('lspsaga')
+        saga.setup({
+            rename = {
+                auto_save = true,
+            },
+        })
+
+        -- Function for making goto ___ behavior open a new window
+        local function open_in_new_window(command)
+            return function()
+                local file = vim.fn.expand('%:p')
+                local line = vim.fn.line('.')
+                local col = vim.fn.col('.')
+
+                -- Execute Lspsaga command and get the target location
+                vim.cmd(command)
+                local target_file = vim.fn.expand('%:p')
+                local target_line = vim.fn.line('.')
+                local target_col = vim.fn.col('.')
+
+                -- Restore the original buffer
+                vim.cmd('edit ' .. file)
+                vim.fn.cursor(line, col)
+
+                -- Get the project root directory
+                local project_root = vim.fn.getcwd()
+
+                -- Set the PROJECT_DIR environment variable
+                vim.fn.setenv('PROJECT_DIR', project_root)
+
+                -- Get the current container ID
+                local container_id = vim.fn.system("swaymsg -t get_tree | jq '.. | select(.focused?) | .id'"):gsub("%s+", "")
+
+                -- Open the target in a new Neovim instance using the Python script
+                local relative_path = vim.fn.fnamemodify(target_file, ':.')
+                vim.fn.system('python3 ~/bin/new_nvim_window.py ' .. container_id .. ' ' .. relative_path .. ' ' .. target_line .. ' ' .. target_col)
+            end
+        end
+
+        -- Keybindings
+        local map = function(mode, lhs, rhs, desc)
+            vim.keymap.set(mode, lhs, rhs, { desc = 'LSP: ' .. desc, silent = true })
+        end
+        --  Function to enable opening new tabs
+
+        -- Lspsaga equivalents for your current keybindings
+        vim.keymap.set('n', 'gd', open_in_new_window('Lspsaga goto_definition'), { desc = '[G]oto [D]efinition in new window' })
+        vim.keymap.set('n', 'gI', open_in_new_window('Lspsaga goto_implementation'), { desc = '[G]oto [I]mplementation in new window' })
+        map('n', 'gr', '<cmd>Lspsaga finder<CR>', '[G]oto [R]eferences')
+        map('n', '<leader>D', '<cmd>Lspsaga peek_type_definition<CR>', 'Type [D]efinition')
+        map('n', '<leader>nr', '<cmd>Lspsaga rename<CR>', '[R]e[n]ame')
+
+        map({ 'n', 'v' }, '<leader>ca', '<cmd>Lspsaga code_action<CR>', '[C]ode [A]ction')
+        map('n', 'gD', '<cmd>Lspsaga goto_definition<CR>', '[G]oto [D]eclaration')
+
+        -- Additional Lspsaga features
+        map('n', 'K', '<cmd>Lspsaga hover_doc<CR>', 'Hover Documentation')
+        map('n', '<leader>o', '<cmd>Lspsaga outline<CR>', 'Toggle Outline')
+        map('n', '[e', '<cmd>Lspsaga diagnostic_jump_prev<CR>', 'Go to previous diagnostic')
+        map('n', ']e', '<cmd>Lspsaga diagnostic_jump_next<CR>', 'Go to next diagnostic')
+        map('n', '<leader>sl', '<cmd>Lspsaga show_line_diagnostics<CR>', 'Show line diagnostics')
+        map('n', '<leader>sb', '<cmd>Lspsaga show_buf_diagnostics<CR>', 'Show buffer diagnostics')
+        map('n', '<leader>sw', '<cmd>Lspsaga show_workspace_diagnostics<CR>', 'Show workspace diagnostics')
+
+        -- Peek definition
+        map('n', 'gp', '<cmd>Lspsaga peek_definition<CR>', '[G]oto [P]eek definition')
+
+        -- Call hierarchy
+        map('n', '<Leader>ci', '<cmd>Lspsaga incoming_calls<CR>', 'Incoming calls')
+        map('n', '<Leader>co', '<cmd>Lspsaga outgoing_calls<CR>', 'Outgoing calls')
+    end,
+    dependencies = {
+        'nvim-treesitter/nvim-treesitter',
+        'nvim-tree/nvim-web-devicons',
+    },
+    event = 'LspAttach',
+}
+

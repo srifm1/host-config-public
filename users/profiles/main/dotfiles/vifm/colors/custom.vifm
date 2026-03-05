@@ -1,0 +1,29 @@
+" Neon Assault Theme - Pure black, high contrast
+highlight clear
+
+" Main window - pure black background
+highlight Win cterm=none ctermfg=white ctermbg=black
+
+" File types - NEON colors
+highlight Directory cterm=bold ctermfg=51 ctermbg=black      " Electric cyan
+highlight Link cterm=bold ctermfg=226 ctermbg=black          " Pure yellow
+highlight BrokenLink cterm=bold ctermfg=196 ctermbg=black    " Hot red
+highlight Socket cterm=bold ctermfg=201 ctermbg=black        " Pure magenta
+highlight Device cterm=bold ctermfg=208 ctermbg=black        " Radioactive orange
+highlight Fifo cterm=bold ctermfg=51 ctermbg=black           " Electric cyan
+highlight Executable cterm=bold ctermfg=46 ctermbg=black     " Toxic green
+
+" Selection and current line
+highlight Selected cterm=bold ctermfg=201 ctermbg=235        " Magenta on dark gray
+highlight CurrLine cterm=bold ctermfg=white ctermbg=235      " White on dark gray
+
+" UI elements - high contrast
+highlight TopLine cterm=bold ctermfg=white ctermbg=black
+highlight TopLineSel cterm=bold ctermfg=46 ctermbg=black     " Green for active pane
+highlight StatusLine cterm=bold ctermfg=black ctermbg=201    " Magenta status bar
+highlight WildMenu cterm=bold ctermfg=black ctermbg=51       " Cyan menu
+highlight CmdLine cterm=none ctermfg=white ctermbg=black
+highlight ErrorMsg cterm=bold ctermfg=white ctermbg=196      " White on red
+highlight Border cterm=none ctermfg=201 ctermbg=black        " Magenta border
+highlight JobLine cterm=bold ctermfg=black ctermbg=46        " Green job line
+highlight SuggestBox cterm=bold ctermfg=51 ctermbg=black

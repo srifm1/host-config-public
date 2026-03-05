@@ -1,0 +1,132 @@
+/* Neon Assault Theme - Pure black, high contrast */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono NL Nerd Font", "Noto Color Emoji", monospace;
+    font-size: 12px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: #000000;
+    color: #ffffff;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    background: transparent;
+    color: #888888;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button.focused {
+    color: #00ffff;
+    border-bottom: 2px solid #00ffff;
+}
+
+#workspaces button.urgent {
+    color: #ff0055;
+    border-bottom: 2px solid #ff0055;
+}
+
+#workspaces button:hover {
+    background: #111111;
+    color: #ffffff;
+}
+
+#mode {
+    background: #ff00ff;
+    color: #000000;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+#window {
+    color: #888888;
+}
+
+#clock, #battery, #cpu, #memory, #temperature, #backlight, #network, #pulseaudio, #tray, #idle_inhibitor {
+    padding: 0 8px;
+    color: #ffffff;
+}
+
+#clock {
+    color: #00ffff;
+    font-weight: bold;
+}
+
+#battery {
+    color: #00ff66;
+}
+
+#battery.charging {
+    color: #ffff00;
+}
+
+#battery.warning {
+    color: #ff6600;
+}
+
+#battery.critical:not(.charging) {
+    background: #ff0055;
+    color: #ffffff;
+    animation: blink 0.5s linear infinite alternate;
+}
+
+@keyframes blink {
+    to { color: #000000; }
+}
+
+#cpu {
+    color: #ff00ff;
+}
+
+#memory {
+    color: #00aaff;
+}
+
+#temperature {
+    color: #ff6600;
+}
+
+#temperature.critical {
+    color: #ff0055;
+    font-weight: bold;
+}
+
+#network {
+    color: #00ff66;
+}
+
+#network.disconnected {
+    color: #ff0055;
+}
+
+#pulseaudio {
+    color: #ffff00;
+}
+
+#pulseaudio.muted {
+    color: #666666;
+}
+
+#tray {
+    padding: 0 5px;
+}
+
+#idle_inhibitor {
+    color: #666666;
+}
+
+#idle_inhibitor.activated {
+    color: #00ffff;
+}
+
+#scratchpad {
+    color: #ff00ff;
+}
+
+#custom-mdsway {
+    padding: 0 8px;
+    color: #888888;
+}

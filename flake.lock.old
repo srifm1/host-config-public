@@ -1,0 +1,195 @@
+{
+  "nodes": {
+    "NixVirt": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1765057211,
+        "narHash": "sha256-PPqZYBZNVNTeJ9s0JGdxkQI6X/Hsy6RGZSmL7dwLvHc=",
+        "owner": "AshleyYakeley",
+        "repo": "NixVirt",
+        "rev": "2eeb830dbf5b930c3e4cd32184bd8780459cc8c0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AshleyYakeley",
+        "repo": "NixVirt",
+        "type": "github"
+      }
+    },
+    "flake-utils": {
+      "inputs": {
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "flake-utils_2": {
+      "inputs": {
+        "systems": "systems_2"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1766171975,
+        "narHash": "sha256-47Ee0bTidhF/3/sHuYnWRuxcCrrm0mBNDxBkOTd3wWQ=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "bb35f07cc95a73aacbaf1f7f46bb8a3f40f265b5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "markdown-viewer": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1764801419,
+        "narHash": "sha256-wJw3tgWsFw2WUK4uQ41XxRrBYhwrfpuzD9cKCoFmgSQ=",
+        "ref": "refs/heads/main",
+        "rev": "d4a27f20ab40363abe77c5b8b7d6584bd8f3e95e",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://gitea@gitea.services.example.net/Apps/MarkdownViewer.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://gitea@gitea.services.example.net/Apps/MarkdownViewer.git"
+      }
+    },
+    "mdsway": {
+      "inputs": {
+        "flake-utils": "flake-utils_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1764803525,
+        "narHash": "sha256-ZdoigOPJkpJPTiKqiZ6XIbEi9CejoNiDSybmkoHtzqA=",
+        "ref": "refs/heads/main",
+        "rev": "cddb4253c08cd190161850f20102536fe62a7bf4",
+        "revCount": 11,
+        "type": "git",
+        "url": "ssh://gitea@gitea.services.example.net/WorkflowManagement/MdSway.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://gitea@gitea.services.example.net/WorkflowManagement/MdSway.git"
+      }
+    },
+    "module-library": {
+      "locked": {
+        "lastModified": 1767397313,
+        "narHash": "sha256-FcGUFuMp9qsVAOmusE3M9/Ffjpb7mcAdxvxCZe06JFo=",
+        "ref": "refs/heads/main",
+        "rev": "3fd10bda8b49da629cc72c1893ff34452133bd76",
+        "revCount": 30,
+        "type": "git",
+        "url": "ssh://gitea@gitea.services.example.net/flakes/module-library.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://gitea@gitea.services.example.net/flakes/module-library.git"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1766070988,
+        "narHash": "sha256-G/WVghka6c4bAzMhTwT2vjLccg/awmHkdKSd2JrycLc=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c6245e83d836d0433170a16eb185cefe0572f8b8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "NixVirt": "NixVirt",
+        "home-manager": "home-manager",
+        "markdown-viewer": "markdown-viewer",
+        "mdsway": "mdsway",
+        "module-library": "module-library",
+        "nixpkgs": "nixpkgs"
+      }
+    },
+    "systems": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_2": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

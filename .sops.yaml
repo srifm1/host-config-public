@@ -1,0 +1,17 @@
+# sops configuration for VM secrets
+#
+# Setup:
+# 1. Generate age key on bmhost1: age-keygen -o /var/lib/vms/secrets/age.key
+# 2. Get public key: age-keygen -y /var/lib/vms/secrets/age.key
+# 3. Replace the placeholder below with the actual public key
+# 4. Create secrets: sops secrets/common.yaml
+
+keys:
+  # VM secrets key (stored on bmhost1 at /var/lib/vms/secrets/age.key)
+  - &vms YOUR_AGE_PUBLIC_KEY_HERE
+
+creation_rules:
+  - path_regex: secrets/.*\.yaml$
+    key_groups:
+      - age:
+          - *vms
